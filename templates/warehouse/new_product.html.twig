@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Добавить товар{% endblock %}
+
+{% block body %}
+<h1>Добавить товар на склад</h1>
+
+{{ form_start(form) }}
+    {{ form_widget(form) }}
+{{ form_end(form) }}
+
+<a href="{{ path('warehouse_index') }}">← Назад к складам</a>
+{% endblock %}

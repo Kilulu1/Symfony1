@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Товары{% endblock %}
+
+{% block body %}
+<h1>🛍️ Все товары</h1>
+
+<a href="{{ path('warehouse_product_new') }}" class="btn">+ Добавить товар</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Описание</th>
+            <th>Цена</th>
+            <th>Вес (кг)</th>
+            <th>Склад</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.id }}</td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.description }}</td>
+            <td>{{ product.price }} ₽</td>
+            <td>{{ product.weight }}</td>
+            <td>{{ product.warehouse.name }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">Нет товаров</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

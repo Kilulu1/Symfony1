@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Склады{% endblock %}
+
+{% block body %}
+<h1>📦 Склады</h1>
+
+<a href="{{ path('warehouse_product_new') }}" class="btn">+ Добавить товар</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Адрес</th>
+            <th>Количество товаров</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in warehouses %}
+        <tr>
+            <td>{{ row.warehouse.id }}</td>
+            <td>{{ row.warehouse.name }}</td>
+            <td>{{ row.warehouse.address }}</td>
+            <td><strong>{{ row.products_count }}</strong></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">Нет складов</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
