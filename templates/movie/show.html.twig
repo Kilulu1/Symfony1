@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ movie.title }}{% endblock %}
+
+{% block body %}
+    <div class="movie-info">
+        <h1>{{ movie.title }}</h1>
+        <p><strong>Год выпуска:</strong> {{ movie.year }}</p>
+        <p><strong>Описание:</strong></p>
+        <p>{{ movie.description }}</p>
+
+        <a href="{{ path('movies_index') }}" class="btn btn-back">← Назад к списку фильмов</a>
+    </div>
+{% endblock %}

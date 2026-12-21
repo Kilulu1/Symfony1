@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Книжный магазин{% endblock %}
+
+{% block body %}
+<h1>📚 Книжный магазин — Аналитика</h1>
+
+<section>
+    <h2>1. Покупатели и количество заказов</h2>
+    <table>
+        <thead>
+            <tr><th>Имя</th><th>Email</th><th>Кол-во заказов</th></tr>
+        </thead>
+        <tbody>
+            {% for row in customers_with_orders %}
+            <tr>
+                <td>{{ row.name }}</td>
+                <td>{{ row.email }}</td>
+                <td>{{ row.orders_count }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section>
+    <h2>2. Все заказы с суммой</h2>
+    <table>
+        <thead>
+            <tr><th>ID заказа</th><th>Покупатель</th><th>Дата</th><th>Сумма</th></tr>
+        </thead>
+        <tbody>
+            {% for row in orders_with_total %}
+            <tr>
+                <td>{{ row.id }}</td>
+                <td>{{ row.customer }}</td>
+                <td>{{ row.date|date('d.m.Y H:i') }}</td>
+                <td><strong>{{ row.total }} ₽</strong></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+
+<section>
+    <h2>3. Топ-3 клиента по сумме трат</h2>
+    <table>
+        <thead>
+            <tr><th>Место</th><th>Имя</th><th>Потрачено</th></tr>
+        </thead>
+        <tbody>
+            {% for i, row in top_customers %}
+            <tr>
+                <td>{{ i + 1 }} 🏆</td>
+                <td>{{ row.name }}</td>
+                <td><strong>{{ row.total_spent }} ₽</strong></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+<section>
+    <h2>4. Средний чек</h2>
+    <p style="font-size: 24px;">💰 <strong>{{ avg_check|number_format(2, '.', ' ') }} ₽</strong></p>
+</section>
+
+<section>
+    <h2>5. Самая дорогая книга</h2>
+    <p>📖 <strong>{{ most_expensive_book.title }}</strong> — {{ most_expensive_book.price }} ₽</p>
+</section>
+{% endblock %}
