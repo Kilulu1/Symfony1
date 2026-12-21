@@ -68,7 +68,8 @@ class WarehouseController extends AbstractController
             $this->em->persist($product);
             $this->em->flush();
 
-            $this->addFlash('success', 'Товар «' . $product->getName() . '» добавлен на склад «' . $product->getWarehouse()->getName() . '»');
+            $this->addFlash('success', 'Товар «'.$product->getName().'» добавлен на склад «'.$product->getWarehouse()->getName().'»');
+
             return $this->redirectToRoute('warehouse_products');
         }
 

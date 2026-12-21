@@ -32,11 +32,32 @@ class Order
         $this->createdAt = new \DateTimeImmutable();
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCustomer(): ?Customer { return $this->customer; }
-    public function setCustomer(?Customer $customer): static { $this->customer = $customer; return $this; }
-    public function getCreatedAt(): ?\DateTimeImmutable { return $this->createdAt; }
-    public function getItems(): Collection { return $this->items; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getCustomer(): ?Customer
+    {
+        return $this->customer;
+    }
+
+    public function setCustomer(?Customer $customer): static
+    {
+        $this->customer = $customer;
+
+        return $this;
+    }
+
+    public function getCreatedAt(): ?\DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    public function getItems(): Collection
+    {
+        return $this->items;
+    }
 
     public function addItem(OrderItem $item): static
     {
@@ -44,6 +65,7 @@ class Order
             $this->items->add($item);
             $item->setOrder($this);
         }
+
         return $this;
     }
 
@@ -51,8 +73,9 @@ class Order
     {
         $total = 0.0;
         foreach ($this->items as $item) {
-            $total += (float)$item->getBook()->getPrice() * $item->getQuantity();
+            $total += (float) $item->getBook()->getPrice() * $item->getQuantity();
         }
+
         return $total;
     }
 }

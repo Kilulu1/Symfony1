@@ -24,16 +24,49 @@ class OrderItem
     #[ORM\Column]
     private ?int $quantity = null;
 
-    public function getId(): ?int { return $this->id; }
-    public function getOrder(): ?Order { return $this->order; }
-    public function setOrder(?Order $order): static { $this->order = $order; return $this; }
-    public function getBook(): ?Book { return $this->book; }
-    public function setBook(?Book $book): static { $this->book = $book; return $this; }
-    public function getQuantity(): ?int { return $this->quantity; }
-    public function setQuantity(int $quantity): static { $this->quantity = $quantity; return $this; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getOrder(): ?Order
+    {
+        return $this->order;
+    }
+
+    public function setOrder(?Order $order): static
+    {
+        $this->order = $order;
+
+        return $this;
+    }
+
+    public function getBook(): ?Book
+    {
+        return $this->book;
+    }
+
+    public function setBook(?Book $book): static
+    {
+        $this->book = $book;
+
+        return $this;
+    }
+
+    public function getQuantity(): ?int
+    {
+        return $this->quantity;
+    }
+
+    public function setQuantity(int $quantity): static
+    {
+        $this->quantity = $quantity;
+
+        return $this;
+    }
 
     public function getSubtotal(): float
     {
-        return (float)$this->book->getPrice() * $this->quantity;
+        return (float) $this->book->getPrice() * $this->quantity;
     }
 }

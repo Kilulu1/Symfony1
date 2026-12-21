@@ -31,7 +31,7 @@ class WarehouseFixtures extends Fixture
             $product = new Product();
             $product->setName($name);
             $product->setDescription($desc);
-            $product->setPrice((string)$price);
+            $product->setPrice((string) $price);
             $product->setWeight($weight);
             $product->setWarehouse($warehouse);
             $manager->persist($product);

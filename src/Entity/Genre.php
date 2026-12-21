@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Entity;
 
 use App\Repository\GenreRepository;
@@ -16,18 +17,41 @@ class Genre
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
-    #[Assert\NotBlank(message: "Название жанра обязательно")]
+    #[Assert\NotBlank(message: 'Название жанра обязательно')]
     private ?string $name = null;
 
     #[ORM\OneToMany(targetEntity: Film::class, mappedBy: 'genre')]
     private Collection $films;
 
-    public function __construct() { $this->films = new ArrayCollection(); }
+    public function __construct()
+    {
+        $this->films = new ArrayCollection();
+    }
 
-    public function getId(): ?int { return $this->id; }
-    public function getName(): ?string { return $this->name; }
-    public function setName(string $name): static { $this->name = $name; return $this; }
-    public function getFilms(): Collection { return $this->films; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
-    public function __toString(): string { return (string) $this->name; }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+
+    public function setName(string $name): static
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
+    public function getFilms(): Collection
+    {
+        return $this->films;
+    }
+
+    public function __toString(): string
+    {
+        return (string) $this->name;
+    }
 }

@@ -29,12 +29,37 @@ class Book
         $this->orderItems = new ArrayCollection();
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getTitle(): ?string { return $this->title; }
-    public function setTitle(string $title): static { $this->title = $title; return $this; }
-    public function getPrice(): ?string { return $this->price; }
-    public function setPrice(string $price): static { $this->price = $price; return $this; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
-    /** @return Collection<int, OrderItem> */
-    public function getOrderItems(): Collection { return $this->orderItems; }
+    public function getTitle(): ?string
+    {
+        return $this->title;
+    }
+
+    public function setTitle(string $title): static
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    public function getPrice(): ?string
+    {
+        return $this->price;
+    }
+
+    public function setPrice(string $price): static
+    {
+        $this->price = $price;
+
+        return $this;
+    }
+
+    public function getOrderItems(): Collection
+    {
+        return $this->orderItems;
+    }
 }

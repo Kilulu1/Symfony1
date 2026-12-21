@@ -15,7 +15,6 @@ class BookstoreController extends AbstractController
     #[Route('/bookstore', name: 'bookstore_index')]
     public function index(EntityManagerInterface $em): Response
     {
-
         $customersWithOrders = $em->createQueryBuilder()
             ->select('c.name, c.email, COUNT(o.id) as orders_count')
             ->from(Customer::class, 'c')

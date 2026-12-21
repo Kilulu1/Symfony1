@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Controller;
 
 use App\Entity\Film;
@@ -18,12 +19,14 @@ class FilmController extends AbstractController
     public function __construct(
         private EntityManagerInterface $em,
         private SluggerInterface $slugger,
-    ) {}
+    ) {
+    }
 
     #[Route('/', name: 'film_index', methods: ['GET'])]
     public function index(): Response
     {
         $films = $this->em->getRepository(Film::class)->findBy([], ['createdAt' => 'DESC']);
+
         return $this->render('film/index.html.twig', ['films' => $films]);
     }
 
@@ -39,12 +42,14 @@ class FilmController extends AbstractController
             $this->em->persist($film);
             $this->em->flush();
 
-            $this->addFlash('success', 'Фильм «' . $film->getTitle() . '» успешно создан! 🎬');
+            $this->addFlash('success', 'Фильм «'.$film->getTitle().'» успешно создан! 🎬');
+
             return $this->redirectToRoute('film_show', ['id' => $film->getId()]);
         }
 
         return $this->render('film/new.html.twig', ['form' => $form]);
     }
+
     #[Route('/{id}', name: 'film_show', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function show(Film $film): Response
     {
@@ -62,7 +67,8 @@ class FilmController extends AbstractController
             if ($this->handlePoster($film, $form->get('poster')->getData(), $oldPoster)) {
             }
             $this->em->flush();
-            $this->addFlash('success', 'Фильм «' . $film->getTitle() . '» обновлён ✏️');
+            $this->addFlash('success', 'Фильм «'.$film->getTitle().'» обновлён ✏️');
+
             return $this->redirectToRoute('film_show', ['id' => $film->getId()]);
         }
 
@@ -72,12 +78,13 @@ class FilmController extends AbstractController
     #[Route('/{id}', name: 'film_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function delete(Request $request, Film $film): Response
     {
-        if ($this->isCsrfTokenValid('delete' . $film->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$film->getId(), $request->request->get('_token'))) {
             $this->deletePoster($film->getPoster());
             $this->em->remove($film);
             $this->em->flush();
-            $this->addFlash('warning', 'Фильм «' . $film->getTitle() . '» удалён 🗑️');
+            $this->addFlash('warning', 'Фильм «'.$film->getTitle().'» удалён 🗑️');
         }
+
         return $this->redirectToRoute('film_index');
     }
 
@@ -86,8 +93,8 @@ class FilmController extends AbstractController
         if (!$file) {
             return false;
         }
-        $name = $this->slugger->slug($film->getTitle())->lower() . '-' . uniqid() . '.' . $file->guessExtension();
-        $dir = $this->getParameter('kernel.project_dir') . '/' . self::UPLOAD_DIR;
+        $name = $this->slugger->slug($film->getTitle())->lower().'-'.uniqid().'.'.$file->guessExtension();
+        $dir = $this->getParameter('kernel.project_dir').'/'.self::UPLOAD_DIR;
         if (!is_dir($dir)) {
             mkdir($dir, 0777, true);
         }
@@ -97,13 +104,16 @@ class FilmController extends AbstractController
         if ($old && $old !== $name) {
             $this->deletePoster($old);
         }
+
         return true;
     }
 
     private function deletePoster(?string $name): void
     {
-        if (!$name) return;
-        $path = $this->getParameter('kernel.project_dir') . '/' . self::UPLOAD_DIR . '/' . $name;
+        if (!$name) {
+            return;
+        }
+        $path = $this->getParameter('kernel.project_dir').'/'.self::UPLOAD_DIR.'/'.$name;
         if (is_file($path)) {
             unlink($path);
         }
