@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ film.title }}{% endblock %}
+{% block body %}
+<div class="movie-info">
+    {% if film.poster %}
+        <img src="{{ asset('uploads/posters/' ~ film.poster) }}" width="200">
+    {% endif %}
+    <h1>{{ film.title }}</h1>
+    <p><strong>Год:</strong> {{ film.year }}</p>
+    <p><strong>Жанр:</strong> {{ film.genre }}</p>
+    <p><strong>Режиссёр:</strong> {{ film.director }} ({{ film.director.country }})</p>
+    <p><strong>Рейтинг:</strong> {{ film.rating }}/10</p>
+    <p>{{ film.description }}</p>
+    <a href="{{ path('film_edit', {id: film.id}) }}" class="btn">✏️ Редактировать</a>
+    <a href="{{ path('film_index') }}" class="btn btn-back">← К списку</a>
+</div>
+{% endblock %}

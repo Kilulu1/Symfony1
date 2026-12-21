@@ -72,6 +72,39 @@ class AppFixtures extends Fixture
             }
         }
 
+        $genresData = ['Фантастика', 'Драма', 'Триллер', 'Комедия', 'Боевик'];
+$genres = [];
+foreach ($genresData as $g) {
+    $genre = new \App\Entity\Genre();
+    $genre->setName($g);
+    $manager->persist($genre);
+    $genres[$g] = $genre;
+}
+
+$directorsData = [
+    ['Кристофер Нолан', 'Великобритания'],
+    ['Дени Вильнёв', 'Канада'],
+    ['Ридли Скотт', 'Великобритания'],
+];
+$directors = [];
+foreach ($directorsData as [$name, $country]) {
+    $d = new \App\Entity\Director();
+    $d->setName($name);
+    $d->setCountry($country);
+    $manager->persist($d);
+    $directors[$name] = $d;
+}
+
+$sample = [
+    ['Начало', 2010, 'Сны внутри снов', 8.8, 'Фантастика', 'Кристофер Нолан'],
+    ['Дюна', 2021, 'Пустынная планета', 8.0, 'Фантастика', 'Дени Вильнёв'],
+];
+foreach ($sample as [$t, $y, $desc, $r, $g, $dir]) {
+    $film = new \App\Entity\Film();
+    $film->setTitle($t)->setYear($y)->setDescription($desc)->setRating($r)
+         ->setGenre($genres[$g])->setDirector($directors[$dir]);
+    $manager->persist($film);
+}
         $manager->flush();
     }
 }

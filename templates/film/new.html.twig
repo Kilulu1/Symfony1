@@ -1,0 +1,7 @@
+{% extends 'base.html.twig' %}
+{% block title %}Новый фильм{% endblock %}
+{% block body %}
+<h1>Новый фильм</h1>
+{% include 'film/_form.html.twig' %}
+<a href="{{ path('film_index') }}">← Назад</a>
+{% endblock %}

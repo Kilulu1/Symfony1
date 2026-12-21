@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+{% block title %}Редактирование{% endblock %}
+{% block body %}
+<h1>Редактировать «{{ film.title }}»</h1>
+{% if film.poster %}
+    <p>Текущий постер: <img src="{{ asset('uploads/posters/' ~ film.poster) }}" width="80"></p>
+{% endif %}
+{% include 'film/_form.html.twig' %}
+<a href="{{ path('film_index') }}">← Назад</a>
+{% endblock %}

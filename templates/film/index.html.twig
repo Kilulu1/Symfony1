@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+{% block title %}Фильмы{% endblock %}
+{% block body %}
+<h1>🎬 Каталог фильмов</h1>
+<a href="{{ path('film_new') }}" class="btn">+ Добавить фильм</a>
+
+<table>
+    <thead><tr><th>Постер</th><th>Название</th><th>Год</th><th>Жанр</th><th>Рейтинг</th><th></th></tr></thead>
+    <tbody>
+    {% for f in films %}
+        <tr>
+            <td>
+                {% if f.poster %}
+                    <img src="{{ asset('uploads/posters/' ~ f.poster) }}" width="60">
+                {% else %}—{% endif %}
+            </td>
+            <td>{{ f.title }}</td>
+            <td>{{ f.year }}</td>
+            <td>{{ f.genre }}</td>
+            <td>{{ f.rating }}</td>
+            <td>
+                <a href="{{ path('film_show', {id: f.id}) }}">👁️</a>
+                <a href="{{ path('film_edit', {id: f.id}) }}">✏️</a>
+                <form method="post" action="{{ path('film_delete', {id: f.id}) }}" style="display:inline"
+                      onsubmit="return confirm('Удалить фильм?')">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ f.id) }}">
+                    <button type="submit" style="background:none;border:none;cursor:pointer">🗑️</button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="6">Пока нет фильмов</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
